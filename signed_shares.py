@@ -25,7 +25,7 @@ class SplitContext:
     p: int
 
     def __post_init__(self) -> None:
-        if len(self.split_id) != 16:
+        if not isinstance(self.split_id, bytes) or len(self.split_id) != 16:
             raise ValueError("split identifier must be 16 bytes")
         if not 1 <= self.k <= self.n < self.p:
             raise ValueError("expected 1 <= k <= n < p")
@@ -67,6 +67,8 @@ def recover_signed(
     """Recover from k distinct valid shares using a trusted context and key."""
     verified: dict[int, int] = {}
     for share in shares:
+        if not isinstance(share.signature, bytes) or len(share.signature) != 64:
+            continue
         if not (1 <= share.x <= context.n and 0 <= share.y < context.p):
             continue
         try:

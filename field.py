@@ -5,6 +5,8 @@ from typing import Sequence
 
 def evaluate(coefficients: Sequence[int], x: int, p: int) -> int:
     """Evaluate a polynomial modulo prime p, with the constant term first."""
+    if p < 2:
+        raise ValueError("field modulus must be at least 2")
     result = 0
     for coefficient in reversed(coefficients):
         result = (result * x + coefficient) % p
@@ -13,6 +15,8 @@ def evaluate(coefficients: Sequence[int], x: int, p: int) -> int:
 
 def interpolate_at_zero(shares: Sequence[tuple[int, int]], p: int) -> int:
     """Return f(0) for the interpolating polynomial over the prime field."""
+    if p < 2:
+        raise ValueError("field modulus must be at least 2")
     if not shares:
         raise ValueError("at least one share is required")
 

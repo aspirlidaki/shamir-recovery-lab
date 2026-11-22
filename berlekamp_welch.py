@@ -13,6 +13,13 @@ def decode_polynomial(
     Expects at least k points with distinct field coordinates and a prime p.
     Coefficients are returned in ascending order.
     """
+    if not 1 <= k <= len(shares) <= p:
+        raise ValueError("expected 1 <= k <= number of points <= p")
+    if p < 2 or any(not (0 <= x < p and 0 <= y < p) for x, y in shares):
+        raise ValueError("points must be canonical elements of a prime field")
+    if len({x for x, _ in shares}) != len(shares):
+        raise ValueError("point coordinates must be distinct")
+
     radius = (len(shares) - k) // 2
     numerator_size = k + radius
     variable_count = numerator_size + radius
