@@ -71,3 +71,12 @@ case because the corresponding Lagrange weight at zero is nonzero.
 Signature verification identifies the incorrect share and leaves only four
 genuine ones, so it rejects recovery. With an honest dealer and authentic
 split context, verified recovery instead has the bound `e + s <= n - k`.
+
+## Exact analysis in a small field
+
+The [mathematical analysis](docs/recovery-analysis.md) derives the exact
+Lagrange success probability, including the chance that errors cancel.
+It also checks Berlekamp–Welch against a brute-force oracle. In the
+four-share example over the field of size five, exactly half of the 96
+vectors with two corruptions caused a wrong recovery, and half were rejected.
+Run `python3 exact_analysis.py` to reproduce the exact counts.
